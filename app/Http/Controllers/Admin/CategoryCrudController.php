@@ -24,12 +24,32 @@ class CategoryCrudController extends CrudController
      * 
      * @return void
      */
+
     public function setup()
     {
         CRUD::setModel(\App\Models\Category::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/category');
         CRUD::setEntityNameStrings('category', 'categories');
+
+        $user = backpack_user();
+
+        $permissions = [
+            'list'   => 'category.list',
+            'create' => 'category.create',
+            'update' => 'category.update',
+            'delete' => 'category.delete',
+            'show'   => 'category.list',
+        ];
+
+        foreach ($permissions as $operation => $permission) {
+            if ($user && $user->can($permission)) {
+                CRUD::allowAccess($operation);
+            } else {
+                CRUD::denyAccess($operation);
+            }
+        }
     }
+
 
     /**
      * Define what happens when the List operation is loaded.

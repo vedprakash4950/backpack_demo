@@ -30,6 +30,24 @@ class CollectionCrudController extends CrudController
         CRUD::setModel(\App\Models\Collection::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/collection');
         CRUD::setEntityNameStrings('collection', 'collections');
+
+        $user = backpack_user();
+
+        $permissions = [
+            'list'   => 'collection.list',
+            'create' => 'collection.create',
+            'update' => 'collection.update',
+            'delete' => 'collection.delete',
+            'show'   => 'collection.list',
+        ];
+
+        foreach ($permissions as $operation => $permission) {
+            if ($user && $user->can($permission)) {
+                CRUD::allowAccess($operation);
+            } else {
+                CRUD::denyAccess($operation);
+            }
+        }
     }
 
     /**

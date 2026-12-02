@@ -34,6 +34,26 @@ class ProductCrudController extends CrudController
         CRUD::setModel(\App\Models\Product::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/product');
         CRUD::setEntityNameStrings('product', 'products');
+
+        // Get the currently authenticated Backpack user
+        $user = backpack_user();
+
+        // Map CRUD operations with their required permissions
+        $permissions = [
+            'list'   => 'product.list',
+            'create' => 'product.create',
+            'update' => 'product.update',
+            'delete' => 'product.delete',
+            'show'   => 'product.list',
+        ];
+
+        foreach ($permissions as $operation => $permission) {
+            if ($user && $user->can($permission)) {
+                CRUD::allowAccess($operation);
+            } else {
+                CRUD::denyAccess($operation);
+            }
+        }
     }
 
     /**
