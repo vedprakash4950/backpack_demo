@@ -12,6 +12,8 @@ use Backpack\CRUD\app\Models\Traits\CrudTrait;
 
 class User extends Authenticatable
 {
+    /** Backpack permissions use the Backpack guard. */
+    protected $guard_name = 'backpack';
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, HasRoles, CrudTrait;
 
