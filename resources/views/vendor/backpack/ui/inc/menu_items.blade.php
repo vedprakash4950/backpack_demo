@@ -4,4 +4,7 @@
 
 <x-backpack::menu-item title="Categories" icon="la la-question" :link="backpack_url('category')" />
 <x-backpack::menu-item title="Products" icon="la la-question" :link="backpack_url('product')" />
+@if (backpack_user() && backpack_user()->can('product_variant.list'))
+    <x-backpack::menu-item title="Product Variants" icon="la la-tags" :link="backpack_url('product-variant')" />
+@endif
 <x-backpack::menu-item title="Collections" icon="la la-question" :link="backpack_url('collection')" />

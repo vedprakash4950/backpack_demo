@@ -207,6 +207,13 @@ class ProductCrudController extends CrudController
             'validation' => ['required'],
         ]);
 
+        $currentProduct = $this->crud->getCurrentEntry();
+        if ($currentProduct && $currentProduct->variants()->exists()) {
+            CRUD::field('stock')
+                ->label('Stock (total from variants)')
+                ->attributes(['readonly' => true]);
+        }
+
         CRUD::field('image')
             ->type('upload')
             ->withFiles([
