@@ -13,6 +13,8 @@ class RolePermissionUserSeeder extends Seeder
 {
     public function run(): void
     {
+        // Seeding should not require the configured database cache table to exist.
+        config(['permission.cache.store' => 'array']);
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $guard = 'backpack';
